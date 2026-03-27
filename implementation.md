@@ -67,6 +67,15 @@ admet-prediction/
 
 ---
 
+## Key Concepts
+- **ADMET descriptors**: Six physicochemical properties (MW, LogP, HBD, HBA, TPSA, RotBonds) computed via `RDKit.Chem.Descriptors` for oral bioavailability prediction
+- **Rule-based classification**: Lipinski RO5 (violations <= 1) and Veber rules (TPSA <= 140, RotBonds <= 10) applied as binary pass/fail labels
+- **Multi-label RandomForest**: One `RandomForestClassifier(n_estimators=100, random_state=42)` trained per rule label to predict pass/fail from descriptors
+- **Leave-One-Out cross-validation**: `sklearn.model_selection.LeaveOneOut` provides honest accuracy estimates on small datasets (N=10)
+- **Radar chart visualization**: Polar subplot with 6 normalized descriptor axes per compound, following the Phase 10/14 pattern
+
+---
+
 ## 3. Input Format
 
 Reuse the extended KRAS G12C CSV from Phases 15–16 (7 synthetic analogues + 4 real
